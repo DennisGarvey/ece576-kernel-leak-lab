@@ -22,7 +22,7 @@ The connection to applied cryptography is the CPA method and implementation leak
 
 ## Player mission and success
 
-Students join a fictional evaluation team assessing **Aster**, an edge inference accelerator. The model vendor protects its model file, but an evaluator has supplied captured power traces. Students must determine whether a small part of the first convolution kernel can be recovered without reading the file.
+Students join a fictional evaluation team assessing **WPInference**, an edge inference accelerator. The model vendor protects its model file, but an evaluator has supplied captured power traces. Students must determine whether a small part of the first convolution kernel can be recovered without reading the file.
 
 The screen shows a 3×3 kernel grid: one cell is disclosed for calibration, the next three are required targets, and the remaining five are optional. Beside it are an acquisition ledger, a trace viewer, candidate rankings, and an evidence log.
 
@@ -88,7 +88,7 @@ Pearson correlation is undefined for a constant hypothesis. A candidate weight o
 
 **37–62 minutes: budgeted investigation.** Give a new screened kernel, a starter batch of 32 noisy traces, and an overall allowance of 320 raw traces. Offer additional batches of 32, 64, or 128: diverse signed patterns, low-diversity patterns, or repeated-input measurements. Students predict the value of a batch before acquiring it, then recover three weights sequentially. They can reserve 64 fresh diverse traces for validation and use up to 256 for discovery. All targets reuse the same executions; charge each raw execution once, not once per recovered weight. Repeated acquisitions also consume credits.
 
-**62–77 minutes: defense lab.** Students predict and compare an unchanged-leakage scenario labeled encrypted storage, a constant-schedule scenario, and a higher-noise trace set. The first two are conceptual implementation properties, not a simulated AES implementation. Ask what each protects and why the current CPA does or does not change. If time allows, show desynchronization as an extension; low unaligned correlation alone is not proof of resistance.
+**62–77 minutes: defense lab.** Students predict and compare an unchanged-leakage scenario labeled encrypted storage and a higher-noise trace set. Encrypted storage is represented as a conceptual implementation property, not a simulated AES implementation. Ask what each protects and why the current CPA does or does not change. If time allows, show desynchronization as an extension; low unaligned correlation alone is not proof of resistance.
 
 **77–90 minutes: submit and transfer.** Freeze the selected tuple before examining the fresh validation batch. Submit discovery and validation rankings without retuning on the validation data. If they change the tuple, mark the batch as discovery and require fresh validation or state the limit. End with a small new-case question: why are many repeated identical inputs insufficient, and what changes if the previous recovered weight was wrong?
 

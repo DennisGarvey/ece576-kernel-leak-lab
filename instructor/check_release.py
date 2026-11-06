@@ -65,7 +65,7 @@ def main():
             data["instance_id"] = "wrong"
             rejects(lambda: verify(data,key))
 
-    for name in ("storage_encryption", "constant_schedule"):
+    for name in ("storage_encryption",):
         with np.load(student/"packets/defense_baseline.npz") as a, np.load(student/f"packets/defense_{name}.npz") as b:
             assert np.array_equal(a["inputs"], b["inputs"])
             assert np.array_equal(a["traces"], b["traces"])

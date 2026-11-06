@@ -50,7 +50,7 @@ def build():
     save("guided", gx, simulate(gx, guide_w, rng, 2.0))
     # Same paired noise/input realization: labels do not claim AES was implemented.
     base = simulate(x, w, rng, 5.0)
-    for name in ("defense_baseline", "defense_storage_encryption", "defense_constant_schedule"):
+    for name in ("defense_baseline", "defense_storage_encryption"):
         save(name, x, base)
     save("defense_more_noise", x, base + rng.normal(0, np.sqrt(100-25), base.shape))
     manifest = {"instance_id": instance, "known_first_weight": int(w[0]),

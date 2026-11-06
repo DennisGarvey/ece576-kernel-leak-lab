@@ -29,7 +29,7 @@ The intended route starts with 32 diverse inputs and adds diverse batches toward
 
 In the guided example, the first secret target is −53. In the challenge, use `answer-key.json`. Students recover only indices 1–3 after known index 0. Validate before examining defense packets. If a student revises guesses after seeing validation, they need a fresh validation dataset; the UI does not authorize treating a reused batch as fresh.
 
-Defense baseline, storage-encryption, and constant-schedule packets are identical by construction: the labels represent changes that leave the modeled MAC leakage unchanged. No encryption implementation is included. The noise packet increases total independent-noise standard deviation from 5 to 10. Have students compare evidence rather than infer a security guarantee from one ranking. Masking and desynchronization are discussion extensions, not implemented defenses.
+The storage-encryption packet is identical to the baseline by construction: it represents encrypted storage with unchanged MAC leakage during inference. No encryption implementation is included. The noise packet increases total independent-noise standard deviation from 5 to 10. Have students compare evidence rather than infer a security guarantee from one ranking. Masking and desynchronization are discussion extensions, not implemented defenses.
 
 ## Assessment and AI
 
