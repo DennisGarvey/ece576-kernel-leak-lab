@@ -40,3 +40,13 @@ Use the six evidence notes and an individual transfer question to check understa
 This is exact-model CPA of a synthetic untrained kernel on an isolated sequential MAC lane. It does not reproduce real GPU power, train MNIST, recover a whole model, implement masking, or measure physical traces. The local frozen selection and budget are reversible and logs are editable.
 
 Before assigning marks, pilot the notebook with one undergraduate: check setup, signed arithmetic comprehension, acquisition rerun behavior, recognition of ambiguous evidence, willingness to revisit a prefix, and time to submission. Use the rescue route rather than allowing setup problems to consume the learning time. The end-to-end script checks computation and notebook execution, not a human usability study.
+
+## Beginner and advanced versions
+
+Both notebooks are included in the same student ZIP and use the existing instance and answer key. `Kernel_Leak_Lab.ipynb` is the beginner version; its supplied analysis and plotting remain available. `Kernel_Leak_Lab_Advanced.ipynb` preserves the experiment but leaves numerical implementations blank. It explicitly requires HW/HD calculations, a trace graph, calibration scatter plot, HW/HD candidate curves, three-target recovery figures, a trace-count comparison, validation comparison graph, and defense curves, each with an explanation.
+
+Both notebooks import `Investigation` from `lab.py`. The advanced notebook uses its packet, budgeting, freezing, raw-validation, and submission functions in the supplied cells, while leaving statistical analysis and plotting blank. The same analysis helpers remain available, but the advanced notebook does not direct students to use them. Students compute validation scores and ranks, then record them. The instructor must review those computations; format acceptance does not establish statistical correctness. The exact verifier accepts submissions from either version.
+
+Both notebooks and their supporting modules are included in the ZIP. The advanced notebook leaves analysis cells blank without imposing restrictions on helper-function use. The advanced notebook requires more implementation effort, so determine its session plan separately from the beginner pilot schedule.
+
+The release check executes blank advanced cells as a scaffold smoke check and independently exercises the advanced raw-data/validation/export path with an instructor-side scalar CPA implementation. It does not fill in the distributed advanced notebook or certify a student's eventual implementation.

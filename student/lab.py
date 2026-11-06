@@ -95,13 +95,6 @@ class Investigation:
         return {"acquired": count, "discovery_used": len(self.inputs),
                 "credits_left_including_validation": 320-len(self.inputs)}
 
-    def rank(self, prefix, model="HD"):
-        if not len(self.inputs):
-            raise ValueError("Acquire traces first.")
-        if len(prefix) not in (1, 2, 3) or prefix[0] != self.known:
-            raise ValueError("Start with the known weight and append your own previous guesses.")
-        return ranking(self.inputs, self.traces, prefix, len(prefix), model)
-
     def freeze(self, guesses):
         if self.frozen is not None:
             raise ValueError("Already frozen. A revised tuple needs a fresh investigation and validation set.")
@@ -111,24 +104,49 @@ class Investigation:
             raise ValueError("Collect discovery evidence before freezing.")
         self.frozen = list(guesses)
 
-    def validate(self):
+    def load_packet(self, name):
+        """Load guided data, or defense data after freezing, as input/trace arrays."""
+        allowed = ("guided", "defense_baseline", "defense_storage_encryption", "defense_more_noise")
+        if name not in allowed:
+            raise ValueError("Use acquire for discovery and open_validation for validation.")
+        if name != "guided" and self.frozen is None:
+            raise ValueError("Freeze your selections before opening defense packets.")
+        with np.load(self.root / "packets" / f"{name}.npz", allow_pickle=False) as p:
+            return p["inputs"].copy(), p["traces"].copy()
+
+    def open_validation(self):
+        """Return the reserved raw observations once selections are frozen."""
         if self.frozen is None:
             raise ValueError("Freeze three guesses before opening validation.")
+        if not hasattr(self, "_validation_data"):
+            with np.load(self.root / "packets" / "validation.npz", allow_pickle=False) as p:
+                self._validation_data = (p["inputs"].copy(), p["traces"].copy())
+            self.ledger.append({"kind": "validation", "count": 64,
+                                "total_used": len(self.inputs)+64})
+        return tuple(a.copy() for a in self._validation_data)
+
+    def record_validation(self, evidence):
+        """Store student-computed validation results; no analysis is performed here."""
+        import math
+        if not hasattr(self, "_validation_data"):
+            raise ValueError("Open validation observations first.")
         if self.validation is not None:
-            return self.validation
-        prefix = [self.known]; evidence = []
-        with np.load(self.root / "packets" / "validation.npz", allow_pickle=False) as p:
-            for j, g in enumerate(self.frozen, 1):
-                scores = cpa(p["inputs"], p["traces"], prefix, j)
-                value = scores[g+128]
-                evidence.append({"index": j, "chosen": g,
-                                 "held_out_r": float(value) if np.isfinite(value) else None,
-                                 "rank": int(1+np.sum(scores > value)) if np.isfinite(value) else None})
-                prefix.append(g)
-        self.validation = evidence
-        self.ledger.append({"kind": "validation", "count": 64,
-                            "total_used": len(self.inputs)+64})
-        return evidence
+            raise ValueError("Validation results already recorded.")
+        if not isinstance(evidence, list) or len(evidence) != 3:
+            raise ValueError("Provide one validation dictionary for each target.")
+        for j, row in enumerate(evidence, 1):
+            if not isinstance(row, dict) or row.get("index") != j or row.get("chosen") != self.frozen[j-1]:
+                raise ValueError("Validation must identify each frozen target in order.")
+            r, rank = row.get("held_out_r"), row.get("rank")
+            if "held_out_r" not in row or "rank" not in row:
+                raise ValueError("Each result needs held_out_r and rank.")
+            if r is None:
+                if rank is not None:
+                    raise ValueError("Undefined correlation needs rank=None.")
+            elif type(r) not in (int, float) or not math.isfinite(r) or not -1.0000001 <= r <= 1.0000001 or type(rank) is not int or not 1 <= rank <= 256:
+                raise ValueError("Use a finite correlation and integer rank, or None for both.")
+        self.validation = json.loads(json.dumps(evidence, allow_nan=False))
+        return self.validation
 
     def export(self, path="submission.json"):
         required = ("hd_calculation", "acquisition_observation", "candidate_evidence",
@@ -139,3 +157,26 @@ class Investigation:
                 "ledger": self.ledger, "validation": self.validation, "notes": self.notes}
         Path(path).write_text(json.dumps(data, indent=2, allow_nan=False)+"\n")
         return str(Path(path).resolve())
+
+
+    def rank(self, prefix, model="HD"):
+        if not len(self.inputs):
+            raise ValueError("Acquire traces first.")
+        if len(prefix) not in (1, 2, 3) or prefix[0] != self.known:
+            raise ValueError("Start with the known weight and append your own previous guesses.")
+        return ranking(self.inputs, self.traces, prefix, len(prefix), model)
+
+    def validate(self):
+        if self.validation is not None:
+            return self.validation
+        inputs, traces = self.open_validation()
+        prefix = [self.known]
+        evidence = []
+        for j, g in enumerate(self.frozen, 1):
+            scores = cpa(inputs, traces, prefix, j)
+            value = scores[g+128]
+            evidence.append({"index": j, "chosen": g,
+                             "held_out_r": float(value) if np.isfinite(value) else None,
+                             "rank": int(1+np.sum(scores > value)) if np.isfinite(value) else None})
+            prefix.append(g)
+        return self.record_validation(evidence)

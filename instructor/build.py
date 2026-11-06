@@ -64,7 +64,7 @@ def build():
     release = ROOT / "release"; release.mkdir(exist_ok=True)
     with zipfile.ZipFile(release / "kernel-leak-lab-student.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(student.rglob("*")):
-            if f.is_file() and "__pycache__" not in f.parts and f.name != "submission.json":
+            if f.is_file() and "__pycache__" not in f.parts and f.name not in ("submission.json", "submission-advanced.json", ".DS_Store"):
                 z.write(f, Path("kernel-leak-lab") / f.relative_to(student))
     print(f"Screened instance {instance}; attempts={attempt+1}; student ZIP ready.")
 
