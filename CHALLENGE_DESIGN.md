@@ -20,7 +20,7 @@ After the activity, students should be able to:
 4. Explain why constant execution time and encrypted model storage do not, by themselves, remove the modeled power leakage.
 5. State the attacker's access and distinguish this teaching model from extracting a complete modern accelerator model.
 
-The connection to applied cryptography is the CPA method and implementation leakage: a cryptographic algorithm or file encryption can be correct while the surrounding implementation leaks processed secrets. The secret here is a weight rather than an AES key. Do not describe this as breaking AES or as using an AES S-box leakage function.
+<!--The connection to applied cryptography is the CPA method and implementation leakage: a cryptographic algorithm or file encryption can be correct while the surrounding implementation leaks processed secrets. The secret here is an AI model weight rather than an AES key. Do not describe this as breaking AES or as using an AES S-box leakage function.-->
 
 ## Player mission and success
 
