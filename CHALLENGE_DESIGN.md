@@ -28,13 +28,13 @@ Students join a fictional evaluation team assessing **WPInference**, a simulated
 
 The model utilizes a 3×3 kernel, of its nine weights, the first is disclosed for calibration, the next three are required targets that the student must identify, and the remaining five are optional. The lab provides an acquisition ledger, a trace viewer, candidate rankings, and an evidence log.
 
-**Technical win:** submit the three exact target weights to an instructor-held verifier.
+**Challenge win:** Utilize CPA to extract the model weights and submit the three exact target weights to an instructor-held verifier.
 
-**Learning win:** accompany them with one worked HD calculation, a justified acquisition choice, discovery/validation evidence, and a defense explanation. A correct tuple alone is not sufficient for full credit. An inconclusive result with sound evidence can earn most of the analysis credit.
+**Learning win:** Accompany the extracted weights with one worked Hamming Distance (H)D calculation, a justified acquisition choice, discovery/validation evidence, and a defense explanation. A correct tuple alone is not sufficient for full credit. An inconclusive result with sound evidence can earn most of the analysis credit.
 
-The game remains educational if points and the fictional story are removed: the acquisition decisions and evidence argument are the activity.
+<!--The game remains educational if points and the fictional story are removed: the acquisition decisions and evidence argument are the activity.-->
 
-## Threat model and deliberate simplifications
+## Threat model, deliberate simplifications, and Assumptions
 
 - **Secret:** selected signed int8 weights in one first-layer 3×3 kernel.
 - **Known:** kernel size, target output location, row-major MAC order, input quantization, bias treatment, signed representation, accumulator width, and trace-to-operation timing.
@@ -43,7 +43,7 @@ The game remains educational if points and the fictional story are removed: the 
 - **Device abstraction:** one sequential MAC lane, one selected convolution window, fixed schedule, and synchronized traces. Reset the accumulator once per execution, not once per weight.
 - **Out of scope:** architecture extraction, private-input recovery, fault injection, complete-network reconstruction, cross-layer error propagation, parallel tensor-core leakage, and a security proof for any defense.
 
-This is a simulated physical side-channel exercise. It does not measure the student's computer, and it does not imply that a remote prediction API exposes equivalent power traces. A parallel accelerator mixes activity from many units; this model isolates a conceptual lane for teaching.
+This is a simulated physical side-channel exercise. It does not measure the student's computer, and it does not imply that a remote prediction API exposes equivalent power traces. A parallel accelerator mixes activity from many units; this model focuses on a the single concept of model weight extraction lane for teaching.
 
 ## Exact mathematical contract
 
