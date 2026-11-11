@@ -1,6 +1,6 @@
-# Kernel Leak Lab — teaching release
+# Kernel Leak Lab — preliminary release
 
-The student activity is ready for a teaching pilot. It implements the 75–90 minute design in [CHALLENGE_DESIGN.md](CHALLENGE_DESIGN.md) with guided CPA, input acquisition choices, a logged trace budget, sequential recovery, frozen selection, independent validation, and paired defense comparisons.
+This challenge in [CHALLENGE_DESIGN.md](CHALLENGE_DESIGN.md) includes guided Correlation Power Analysis (CPA), input acquisition choices, a logged trace budget, sequential recovery, frozen selection, independent validation, and paired defense comparisons.
 
 **Distribute only `release/kernel-leak-lab-student.zip`.** The root feasibility files and `instructor/` contain answers or generation logic. Do not distribute the entire repository. The example guided kernel is separate from the randomly generated challenge kernel.
 
