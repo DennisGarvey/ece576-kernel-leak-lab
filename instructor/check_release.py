@@ -1,9 +1,8 @@
-"""End-to-end release checks, including notebook execution without student answers."""
+"""Check the student files, notebook execution, and submission workflow."""
 import json
 import os
 import sys
 import tempfile
-import zipfile
 import math
 from pathlib import Path
 
@@ -45,76 +44,68 @@ def rejects(fn):
 def main():
     key = json.loads((ROOT / "instructor/answer-key.json").read_text())
     student = ROOT / "student"
-    with zipfile.ZipFile(ROOT / "release/kernel-leak-lab-student.zip") as z:
-        files = z.namelist()
-        assert all("instructor" not in f and "simulation.py" not in f and "__pycache__" not in f for f in files)
-        assert sum(f.endswith(".ipynb") for f in files) == 2
-        assert "kernel-leak-lab/lab.py" in files
-        assert "kernel-leak-lab/lab_session.py" not in files
-        metadata = json.loads(z.read("kernel-leak-lab/manifest.json"))
-        assert "seed" not in metadata and "weights" not in metadata
-        # Confirm the actual distributed archive, not only the authoring tree.
-        with tempfile.TemporaryDirectory() as tmp:
-            z.extractall(tmp)
-            lab = Investigation(Path(tmp) / "kernel-leak-lab")
-            rejects(lab.validate)
-            rejects(lambda: lab.acquire("diverse", 32, ""))
-            for n in (32, 32, 64, 128):
-                lab.acquire("diverse", n, "Broader distinct inputs should stabilize the candidate ranking.")
-            rejects(lambda: lab.acquire("narrow", 32, "I expect additional data to help."))
-            prefix = [lab.known]
-            for j in (1,2,3):
-                rows = lab.rank(prefix)
-                assert rows
-                prefix.append(rows[0]["weight"])
-            assert prefix == key["weights"][:4], prefix
-            lab.freeze(prefix[1:])
-            rejects(lambda: lab.freeze(prefix[1:]))
-            rejects(lambda: lab.acquire("diverse", 32, "More traces should help."))
-            validation = lab.validate()
-            assert all(r["rank"] == 1 for r in validation)
-            assert lab.validate() == validation and len(lab.ledger) == 5
-            rejects(lambda: lab.export(Path(tmp)/"unfinished.json"))
-            lab.notes = {k:"Test-run evidence recorded." for k in (
-                "hd_calculation", "acquisition_observation", "candidate_evidence",
-                "defense", "threat_model", "transfer_answer")}
-            submission = Path(lab.export(Path(tmp)/"submission.json"))
-            data = json.loads(submission.read_text())
-            assert verify(data,key)["technical_win"]
-            data["guesses"][0] = 0
-            assert not verify(data,key)["technical_win"]
-            data["instance_id"] = "wrong"
-            rejects(lambda: verify(data,key))
+    metadata = json.loads((student / "manifest.json").read_text())
+    assert "seed" not in metadata and "weights" not in metadata
+    with tempfile.TemporaryDirectory() as tmp:
+        lab = Investigation(student)
+        rejects(lab.validate)
+        rejects(lambda: lab.acquire("diverse", 32, ""))
+        for n in (32, 32, 64, 128):
+            lab.acquire("diverse", n, "Broader distinct inputs should stabilize the candidate ranking.")
+        rejects(lambda: lab.acquire("narrow", 32, "I expect additional data to help."))
+        prefix = [lab.known]
+        for j in (1,2,3):
+            rows = lab.rank(prefix)
+            assert rows
+            prefix.append(rows[0]["weight"])
+        assert prefix == key["weights"][:4], prefix
+        lab.freeze(prefix[1:])
+        rejects(lambda: lab.freeze(prefix[1:]))
+        rejects(lambda: lab.acquire("diverse", 32, "More traces should help."))
+        validation = lab.validate()
+        assert all(r["rank"] == 1 for r in validation)
+        assert lab.validate() == validation and len(lab.ledger) == 5
+        rejects(lambda: lab.export(Path(tmp)/"unfinished.json"))
+        lab.notes = {k:"Test-run evidence recorded." for k in (
+            "hd_calculation", "acquisition_observation", "candidate_evidence",
+            "defense", "threat_model", "transfer_answer")}
+        submission = Path(lab.export(Path(tmp)/"submission.json"))
+        data = json.loads(submission.read_text())
+        assert verify(data,key)["technical_win"]
+        data["guesses"][0] = 0
+        assert not verify(data,key)["technical_win"]
+        data["instance_id"] = "wrong"
+        rejects(lambda: verify(data,key))
 
-            # Solve using only the advanced session API and independent analysis.
-            advanced = Investigation(Path(tmp) / "kernel-leak-lab")
-            rejects(advanced.open_validation)
-            rejects(lambda: advanced.load_packet("defense_baseline"))
-            guided_x, guided_t = advanced.load_packet("guided")
-            gs = scalar_analysis(guided_x, guided_t, [37], 1)
-            assert max(gs, key=gs.get) == -53
-            advanced.acquire("diverse",128,"Broad inputs should distinguish the state transition hypotheses.")
-            advanced.acquire("diverse",128,"More observations should stabilize the close candidate rankings.")
-            prefix = [advanced.known]
-            for j in (1,2,3):
-                scores = scalar_analysis(advanced.inputs,advanced.traces,prefix,j)
-                prefix.append(max(scores,key=scores.get))
-            assert prefix == key["weights"][:4]
-            advanced.freeze(prefix[1:])
-            vx, vt = advanced.open_validation()
-            assert np.array_equal(vx, advanced.open_validation()[0])
-            assert len(advanced.ledger) == 3  # opening twice costs validation once
-            rejects(lambda: advanced.record_validation([]))
-            evidence = []
-            for j,g in enumerate(advanced.frozen,1):
-                scores = scalar_analysis(vx,vt,prefix[:j],j)
-                evidence.append({"index":j,"chosen":g,"held_out_r":scores[g],
-                                 "rank":1+sum(s > scores[g] for s in scores.values())})
-            assert all(row["rank"] == 1 for row in evidence)
-            advanced.record_validation(evidence)
-            advanced.notes = lab.notes.copy()
-            result = json.loads(Path(advanced.export(Path(tmp)/"submission-advanced.json")).read_text())
-            assert verify(result,key)["technical_win"]
+        # Solve using only the advanced session API and independent analysis.
+        advanced = Investigation(student)
+        rejects(advanced.open_validation)
+        rejects(lambda: advanced.load_packet("defense_baseline"))
+        guided_x, guided_t = advanced.load_packet("guided")
+        gs = scalar_analysis(guided_x, guided_t, [37], 1)
+        assert max(gs, key=gs.get) == -53
+        advanced.acquire("diverse",128,"Broad inputs should distinguish the state transition hypotheses.")
+        advanced.acquire("diverse",128,"More observations should stabilize the close candidate rankings.")
+        prefix = [advanced.known]
+        for j in (1,2,3):
+            scores = scalar_analysis(advanced.inputs,advanced.traces,prefix,j)
+            prefix.append(max(scores,key=scores.get))
+        assert prefix == key["weights"][:4]
+        advanced.freeze(prefix[1:])
+        vx, vt = advanced.open_validation()
+        assert np.array_equal(vx, advanced.open_validation()[0])
+        assert len(advanced.ledger) == 3  # opening twice costs validation once
+        rejects(lambda: advanced.record_validation([]))
+        evidence = []
+        for j,g in enumerate(advanced.frozen,1):
+            scores = scalar_analysis(vx,vt,prefix[:j],j)
+            evidence.append({"index":j,"chosen":g,"held_out_r":scores[g],
+                             "rank":1+sum(s > scores[g] for s in scores.values())})
+        assert all(row["rank"] == 1 for row in evidence)
+        advanced.record_validation(evidence)
+        advanced.notes = lab.notes.copy()
+        result = json.loads(Path(advanced.export(Path(tmp)/"submission-advanced.json")).read_text())
+        assert verify(result,key)["technical_win"]
 
     for name in ("storage_encryption",):
         with np.load(student/"packets/defense_baseline.npz") as a, np.load(student/f"packets/defense_{name}.npz") as b:
@@ -149,7 +140,7 @@ def main():
     finally:
         os.chdir(oldcwd)
     assert env["lab"].validation is None
-    print("PASS: both notebooks, archive isolation, beginner and independent advanced recovery/validation/export, budgets, freezing, verifier, and defense pairing.")
+    print("PASS: both notebooks, beginner and independent advanced recovery/validation/export, budgets, freezing, verifier, and defense pairing.")
 
 
 if __name__ == "__main__":

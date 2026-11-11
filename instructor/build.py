@@ -1,8 +1,7 @@
-"""Generate a screened release and a separate instructor answer key."""
+"""Generate student datasets and a matching instructor answer key."""
 import json
 import secrets
 import sys
-import zipfile
 from pathlib import Path
 import numpy as np
 
@@ -60,12 +59,7 @@ def build():
     (ROOT / "instructor" / "answer-key.json").write_text(json.dumps(
         {"instance_id":instance, "weights":w.tolist(), "seed":seed,
          "screening_attempts":attempt+1}, indent=2)+"\n")
-    release = ROOT / "release"; release.mkdir(exist_ok=True)
-    with zipfile.ZipFile(release / "kernel-leak-lab-student.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(student.rglob("*")):
-            if f.is_file() and "__pycache__" not in f.parts and f.name not in ("submission.json", "submission-advanced.json", ".DS_Store"):
-                z.write(f, Path("kernel-leak-lab") / f.relative_to(student))
-    print(f"Screened instance {instance}; attempts={attempt+1}; student ZIP ready.")
+    print(f"Screened instance {instance}; attempts={attempt+1}; student packets ready.")
 
 
 if __name__ == "__main__":
