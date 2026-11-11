@@ -1,10 +1,12 @@
 # Kernel Leak Lab
 
-A proposed 75–90 minute undergraduate investigation of model-weight confidentiality through simulated power leakage.
+This lab investigates the confidentiality of machine learning model weights through simulated side-channel power leakage.
 
-**Recommendation:** retain the submitted proposal's first-layer CPA concept. Require recovery of **three unknown weights after one known weight**, with eight unknowns as an extension. Make the main decisions input selection, evidence collection, and confidence assessment. Supply the arithmetic and plotting infrastructure so the lesson does not depend on writing a CPA implementation.
+Students will perform Correlation Power Analysis (CPA) on the first layer of a simulated model to extract hidden parameters. The primary objective requires recovering three unknown weights using the first known weight as a baseline, with an extended challenge to recover the rest of the eight unknown weights of the 3x3 Kernel.
 
-This specification is now implemented as a pilot-ready student notebook and acquisition-packet release. See `README.md` for distribution and `instructor/GUIDE.md` for verification. The course guidelines and evaluation image inform the requirements below; the submitted proposal is a reference, not an instruction to preserve every feature.
+To keep the focus on hardware security analysis rather than software engineering, all necessary arithmetic and plotting infrastructure is provided. Students will instead concentrate on the core analytical decisions of a side-channel attack.
+
+This repository contains the preliminary student notebook and the required trace acquisition packets. Instructions and setup details are located in README.md. Instructor verification, solutions, and evaluation guidelines can be found in instructor/GUIDE.md
 
 ## The lesson students should leave with
 
