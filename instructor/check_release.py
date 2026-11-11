@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "student"))
 sys.path.insert(0, str(ROOT / "instructor"))
 import numpy as np
-from lab import Investigation, ranking, predictions, hw32, plot_candidates
+from lab import Investigation, ranking, hw32, plot_candidates
 from verify import verify
 
 
@@ -47,7 +47,7 @@ def main():
     student = ROOT / "student"
     with zipfile.ZipFile(ROOT / "release/kernel-leak-lab-student.zip") as z:
         files = z.namelist()
-        assert all("instructor" not in f and "feasibility" not in f and "__pycache__" not in f for f in files)
+        assert all("instructor" not in f and "simulation.py" not in f and "__pycache__" not in f for f in files)
         assert sum(f.endswith(".ipynb") for f in files) == 2
         assert "kernel-leak-lab/lab.py" in files
         assert "kernel-leak-lab/lab_session.py" not in files

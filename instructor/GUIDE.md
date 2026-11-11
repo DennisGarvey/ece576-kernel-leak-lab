@@ -1,6 +1,6 @@
 # Instructor guide
 
-Give students only the ZIP under `release/`. Retain the answer key, this directory, root feasibility code/results, and end-to-end check. There are no challenge weights or generation seeds in the student source or metadata. The power observations intentionally reveal information that CPA can exploit.
+Give students access to the student repository or the ZIP under `release/`. Keep this directory, including the answer key, simulator, and end-to-end check, with the instructor materials. There are no challenge weights or generation seeds in the student source or metadata. The power observations intentionally reveal information that CPA can exploit.
 
 ## Run and regenerate
 

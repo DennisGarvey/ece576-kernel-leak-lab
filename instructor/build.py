@@ -1,5 +1,4 @@
-"""Generate a screened release. Never distribute this directory or root feasibility files."""
-import argparse
+"""Generate a screened release and a separate instructor answer key."""
 import json
 import secrets
 import sys
@@ -9,7 +8,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from feasibility import simulate, recover, hypotheses, correlations, CANDIDATES
+from instructor.simulation import CANDIDATES, correlations, hypotheses, recover, simulate
 
 
 def build():
@@ -24,9 +23,9 @@ def build():
         traces = simulate(x, w, rng, 5.0)
         vx = rng.integers(-128, 128, (64, 9), dtype=np.int64)
         vt = simulate(vx, w, rng, 5.0)
-        if recover(x, traces, int(w[0]))[0] != w[:4].tolist():
+        if recover(x, traces, int(w[0])) != w[:4].tolist():
             continue
-        if recover(vx, vt, int(w[0]))[0] != w[:4].tolist():
+        if recover(vx, vt, int(w[0])) != w[:4].tolist():
             continue
         good = True
         for j in (1, 2, 3):

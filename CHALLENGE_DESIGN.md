@@ -68,7 +68,7 @@ The trace model is:
     T[r,t] = 20 + sum_j H[r,j] * pulse(t - center[j]) + epsilon[r,t]
     epsilon[r,t] ~ Normal(0, sigma^2)
 
-For the feasibility model, traces have 108 sample indices, centers are 6 + 12j, and each pulse has five values [0.15, 0.6, 1, 0.6, 0.15]. Gain is +1 and the units are arbitrary. Start with sigma = 2 for guidance; sigma = 5 is a candidate challenge setting. These are educational parameters, not calibrated chip noise levels. Baseline and fixed positive gain do not change ideal Pearson rankings.
+The simulator generates traces with 108 samples and centers at 6 + 12j. Each pulse has five values [0.15, 0.6, 1, 0.6, 0.15]. Gain is +1 and the units are arbitrary. The guided traces use sigma = 2. The challenge traces use sigma = 5. These are educational parameters, not calibrated chip noise levels. Baseline and fixed positive gain do not change ideal Pearson rankings.
 
 Calibrate polarity and the time mapping with the known MAC. The required version ranks **positive signed correlation** at predetermined centers. An extension can use absolute correlation for unknown polarity, but must check for negatively correlated aliases too. Do not maximize over the entire trace without validation: selecting among many candidate/time pairs can find accidental peaks.
 
@@ -123,19 +123,11 @@ AI assistance may explain concepts or help with code. Distinct screened datasets
 
 The instructor generates and screens datasets offline. Ship only input tensors, traces, public timing/quantization metadata, and student scaffolding. Keep actual weights, generation seeds that reveal them, solutions, and the exact verifier in instructor materials. A student-controlled local notebook cannot securely enforce a budget or hide weights embedded in its source: use the budget as a logged learning constraint, not a security claim. An LMS/instructor can verify the final tuple without adding a server to the lab.
 
-The current feasibility script and its JSON explicitly contain answers. They are instructor design materials and must not be distributed as the student challenge.
-
 Use synthetic kernels and test patterns for the minimum viable activity, labeled accordingly. If preserving the proposal's MNIST narrative is important, later substitute one actual quantized first-layer kernel and explicitly specify its preprocessing, scales, zero points, bias, and arithmetic. Re-run distinguishability and recovery screening on the chosen patches. Do not use mostly blank MNIST border windows; they may have little useful variation. Recovering three weights does not reconstruct a classifier or establish its accuracy.
 
-## Feasibility evidence already produced
+## Dataset generation and release checks
 
-Run `python3 feasibility.py` in this folder with NumPy installed. It generates `feasibility-results.json`.
-
-The fixed illustrative kernel is [37, −53, 91, −29, 18, −7, 44, 12, −61]. Weight 37 is disclosed; the three targets are −53, 91, −29. With seed 576, 256 uniform signed input patches and sigma=2, the script recovered all three. Correlations were approximately 0.977, 0.971, and 0.941; runner-up gaps were 0.014, 0.016, and 0.056. On a separate 64-trace validation acquisition, all three selected candidates ranked first.
-
-Across 40 independently seeded synthetic acquisitions per setting for this fixed kernel, full sequential recovery succeeded 30/40 times at 32 traces and sigma=2, and 40/40 at 64, 128, and 256 traces. At sigma=5, success was 1/40 at 32 traces, 12/40 at 64, 29/40 at 128, and 39/40 at 256. These are small simulation sweeps with the exact generating leakage model, not estimates for physical devices, natural images, arbitrary kernels, or student completion rates.
-
-The checks also cover negative-state bit encoding, the reset-to-zero alias example, constant-input failure, and perfect-correlation aliases for the three actual targets. They do not yet validate the student UI, defense experiments, acquisition-pack workflow, randomized kernels, MNIST preprocessing, or timing of a real undergraduate session. Those remain release work.
+The instructor build script uses `instructor/simulation.py` to generate traces and screen the three target weights for distinguishability and sequential recovery on both discovery and validation packets. Run `python3 instructor/check_release.py` to verify the packaged lab against the current answer key.
 
 ## Alignment with the supplied proposal criteria
 
