@@ -1,9 +1,12 @@
-# Kernel Leak Lab — preliminary release
+# Kernel Leak Lab
 
-This challenge in [CHALLENGE_DESIGN.md](CHALLENGE_DESIGN.md) includes guided Correlation Power Analysis (CPA), input acquisition choices, a logged trace budget, sequential recovery, frozen selection, independent validation, and paired defense comparisons.
+Kernel Leak Lab is an exercise in Correlation Power Analysis (CPA). Students recover three weights from a simulated first-layer convolution kernel by comparing predicted accumulator bit flips with power traces.
 
-**Distribute the lab through the student repository or `release/kernel-leak-lab-student.zip`.** Keep the answer key and generation code in `instructor/`. The example guided kernel is separate from the randomly generated challenge kernel.
+The lab examines how inference can reveal model weights through power leakage even when the model file is protected. Students choose which traces to collect, compare competing weight guesses, and test their selections on fresh measurements.
 
-The ZIP contains beginner and advanced notebooks, public lab interfaces, quantization/timing metadata and shared synthetic measurement packets. The beginner notebook supplies analysis code; the advanced notebook requires students to implement the leakage calculations, statistics, rankings, validation, and graphs from scratch using `Investigation` in `lab.py` for packet and submission management. Installation instructions are inside. Runtime dependencies are NumPy, Matplotlib, and JupyterLab; no network or special hardware is needed after installation.
+- **Beginner:** Follow guided calculations, plots, candidate rankings, and validation.
+- **Advanced:** Write the analysis and plotting code and explain the results.
 
-For instructor setup, regeneration, verification and limitations, see [instructor/GUIDE.md](instructor/GUIDE.md). The current release was screened for exact aliases and recovery on its intended diverse-input discovery and validation route. Student usability and real session completion time still require a pilot.
+Both notebooks use the same dataset and acquisition budget. Publish the contents of `student/` at the root of the student repository after approval. Students can use GitHub’s **Download ZIP** option and follow the setup and submission instructions in the student README. Keep the answer key, simulator, and verifier with the instructor materials. [Student repository](https://github.com/DennisGarvey/ece576-kernel-leak-lab-student)
+
+The instructor guide covers distribution, dataset generation, and submission verification. The lab reference explains the design rationale, attack model, and workflow. [Instructor guide](instructor/GUIDE.md) · [Lab reference](CHALLENGE_DESIGN.md)
