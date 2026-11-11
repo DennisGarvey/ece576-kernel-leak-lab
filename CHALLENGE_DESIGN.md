@@ -24,9 +24,9 @@ After the activity, students should be able to:
 
 ## Player mission and success
 
-Students join a fictional evaluation team assessing **WPInference**, an edge inference accelerator. The model vendor protects its model file, but an evaluator has supplied captured power traces. Students must determine whether a small part of the first convolution kernel can be recovered without reading the file.
+Students join a fictional evaluation team assessing **WPInference**, a simulated edge inference accelerator. The model vendor protects its model file, but an evaluator has supplied captured power traces. Students must determine whether a small part of the first convolution kernel can be recovered without reading the file.
 
-The screen shows a 3×3 kernel grid: one cell is disclosed for calibration, the next three are required targets, and the remaining five are optional. Beside it are an acquisition ledger, a trace viewer, candidate rankings, and an evidence log.
+The model utilizes a 3×3 kernel, of its nine weights, the first is disclosed for calibration, the next three are required targets that the student must identify, and the remaining five are optional. The lab provides an acquisition ledger, a trace viewer, candidate rankings, and an evidence log.
 
 **Technical win:** submit the three exact target weights to an instructor-held verifier.
 
