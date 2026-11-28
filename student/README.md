@@ -5,7 +5,7 @@ Both notebooks use Correlation Power Analysis to recover the same three model we
 - **Beginner** (`Kernel_Leak_Lab.ipynb`) provides more code, including the calculations and plots, so you can focus on interpreting the results.
 - **Advanced** (`Kernel_Leak_Lab_Advanced.ipynb`) asks you to write the analysis and plotting code. Choose this track if you have prior coding experience and are comfortable writing Python.
 
-If you're unsure which track to choose, start with the advanced notebook. If you get stuck, look at the beginner notebook for hints or switch to it for a more guided experience.
+Choose **Beginner** if you are new to Python or want to focus on the security analysis, and **Advanced** if you are comfortable writing NumPy and Matplotlib code. If you start with the advanced notebook and get stuck, you can look at the beginner notebook for hints or switch to it for a more guided experience.
 
 ## Set up
 
@@ -32,6 +32,6 @@ In JupyterLab, open the notebook you chose. Keep the notebook in the project dir
 
 ## Run and submit
 
-Run the notebook cells in order. Record your prediction before acquiring each batch of traces. Re-running the acquisition cell adds another batch and uses more of your budget. Restarting the Python kernel resets the acquisition ledger, so keep one recorded run for submission.
+Run the notebook cells in order and keep brief notes on your calculations, outputs, and explanations as you go—the final section asks you to record those findings and answer knowledge-check questions in `lab.notes`. Record your prediction before acquiring each batch of traces. Re-running the acquisition cell adds another batch and uses more of your budget. Restarting the Python kernel resets the acquisition ledger, so keep one recorded run for submission.
 
 Submit the completed notebook and the exported `submission.json` for the beginner lab or `submission-advanced.json` for the advanced lab.
