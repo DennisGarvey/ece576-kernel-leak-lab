@@ -27,7 +27,7 @@ Collect the completed notebook and `submission.json` for the beginner version or
 python3 instructor/verify.py path/to/submission.json
 ```
 
-The verifier matches the instance ID and reports the number of exact target matches. Review the worked HD calculation, acquisition observations, candidate evidence, validation, defense explanation, threat model, and transfer answer. For the advanced version, also review the analysis code, validation calculations, and figures. Communicate collaboration and AI assistance policies to students separately.
+The verifier matches the instance ID and reports the number of exact target matches. Review the worked HD calculation, acquisition observations, candidate evidence, validation, defense explanation, threat model, and transfer answer. For the advanced version, also review the analysis code, validation calculations, and figures. 
 
 ## Generate and check a dataset
 

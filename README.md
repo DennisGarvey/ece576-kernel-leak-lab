@@ -9,4 +9,4 @@ The lab examines how inference can reveal model weights through power leakage ev
 
 Both notebooks use the same dataset and acquisition budget. Publish the contents of `student/` at the root of the student repository after approval. Students can use GitHub’s **Download ZIP** option and follow the setup and submission instructions in the student README. Keep the answer key, simulator, and verifier with the instructor materials. [Student repository](https://github.com/DennisGarvey/ece576-kernel-leak-lab-student)
 
-The instructor guide covers distribution, dataset generation, and submission verification. The lab reference explains the design rationale, attack model, and workflow. [Instructor guide](instructor/GUIDE.md) · [Lab reference](CHALLENGE_DESIGN.md)
+The instructor guide covers distribution, dataset generation, and submission verification. The lab reference explains the design rationale, attack model, and workflow. [Instructor guide](instructor/INSTRUCTOR_GUIDE.md) · [Lab reference](CHALLENGE_DESIGN.md)
