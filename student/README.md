@@ -1,6 +1,6 @@
 # Kernel Leak Lab
 
-Both notebooks use Correlation Power Analysis to recover the same three model weights from WPInference power traces. Choose the track that fits your coding experience.
+Both notebooks use Correlation Power Analysis to recover the same three model weights from WPInference power traces, and the lab takes about 30–60 minutes to complete. Choose the track that fits your coding experience.
 
 - **Beginner** (`Kernel_Leak_Lab.ipynb`) provides more code, including the calculations and plots, so you can focus on interpreting the results.
 - **Advanced** (`Kernel_Leak_Lab_Advanced.ipynb`) asks you to write the analysis and plotting code. Choose this track if you have prior coding experience and are comfortable writing Python.
