@@ -46,7 +46,7 @@ def plot_trace(traces, row=0):
     for j in range(9):
         ax.axvline(6 + 12*j, alpha=.2, color="black")
     ax.set(xlabel="Sample index (count)", ylabel="Simulated power (arbitrary units)",
-           title="Nine sequential MAC updates — synthetic power trace")
+           title="Nine sequential MAC updates, synthetic power trace")
     ax.legend(); fig.tight_layout()
     return fig
 
